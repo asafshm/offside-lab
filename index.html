@@ -22,14 +22,21 @@
     background:#0b1220;color:#e5edff;-webkit-font-smoothing:antialiased;
     padding:16px;display:flex;flex-direction:column;align-items:center;gap:13px;
   }
+
+  /* language toggle */
+  .lang-toggle{align-self:flex-end;display:flex;border-radius:999px;overflow:hidden;
+               border:1px solid #2a3a57;background:#0e1729;box-shadow:0 3px 10px rgba(0,0,0,.4);}
+  .lang-toggle button{background:transparent;color:#9fb3d9;border:none;border-radius:0;padding:6px 13px;font-size:13px;font-weight:800;cursor:pointer;}
+  .lang-toggle button.active{background:#2563eb;color:#fff;}
+
   header{display:flex;align-items:center;justify-content:center;gap:13px;max-width:940px;}
   header .logo{width:48px;height:48px;flex:0 0 auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4));}
-  header .brand-text{display:flex;flex-direction:column;text-align:left;}
+  header .brand-text{display:flex;flex-direction:column;text-align:start;}
   header .title{font-size:25px;font-weight:800;letter-spacing:.3px;line-height:1.05;}
   header .subtitle{font-size:13px;color:#9fb3d9;}
   .stage{position:relative;width:100%;max-width:940px;}
 
-  /* ---- Pitch ---- */
+  /* ---- Pitch (always LTR — it's a fixed diagram) ---- */
   .pitch{
     position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;
     background:repeating-linear-gradient(90deg,var(--grass-a) 0 9.09%,var(--grass-b) 9.09% 18.18%);
@@ -37,10 +44,8 @@
     touch-action:none;user-select:none;-webkit-user-select:none;
     transition:box-shadow .15s ease;
   }
-  /* whole-pitch verdict glow — the big, can't-miss live signal */
   .pitch.state-on { box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 5px #22c55e, inset 0 0 26px rgba(34,197,94,.6); }
   .pitch.state-off{ box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 5px #ef4444, inset 0 0 26px rgba(239,68,68,.6); }
-  /* team-side tints — subtle, so the offside line stays the focus */
   .zone{position:absolute;top:0;bottom:0;width:50%;pointer-events:none;z-index:0;}
   .zone.own{left:0;background:linear-gradient(to left,rgba(37,99,235,.06),rgba(37,99,235,.22));}
   .zone.opp{right:0;background:linear-gradient(to right,rgba(220,38,38,.06),rgba(220,38,38,.24));}
@@ -50,7 +55,6 @@
   .zone-label.own{left:10px;background:rgba(30,64,175,.92);}
   .zone-label.opp{right:10px;background:rgba(153,27,27,.92);}
 
-  /* markings */
   .halfway{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:3px solid var(--line);transform:translateX(-1.5px);opacity:.92;z-index:1;}
   .center-circle{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;border:3px solid var(--line);border-radius:50%;transform:translate(-50%,-50%);opacity:.85;z-index:1;}
   .center-spot{position:absolute;left:50%;top:50%;width:8px;height:8px;background:var(--line);border-radius:50%;transform:translate(-50%,-50%);z-index:1;}
@@ -70,7 +74,6 @@
                 background:rgba(15,23,42,.65);color:#fff;font-size:12px;font-weight:700;
                 padding:3px 10px;border-radius:999px;letter-spacing:.5px;}
 
-  /* offside line — bold white reference line with a dark halo so it pops on any background */
   .offside-line{position:absolute;top:0;bottom:0;width:0;border-left:5px dashed #fff;
                 transform:translateX(-2.5px);pointer-events:none;z-index:3;
                 filter:drop-shadow(0 0 1.5px rgba(0,0,0,.95)) drop-shadow(0 0 5px rgba(255,255,255,.55));}
@@ -79,11 +82,9 @@
   .offside-line .tag{position:absolute;top:30px;left:7px;white-space:nowrap;background:rgba(15,23,42,.9);
                      color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;}
 
-  /* pass arrow (SVG overlay) */
   .fx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;}
   #passArrow{stroke-width:.85;stroke-linecap:round;}
 
-  /* players */
   .player{position:absolute;width:7%;aspect-ratio:1/1.05;transform:translate(-50%,-50%);
           display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;z-index:5;
           filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));will-change:left,top;}
@@ -91,7 +92,6 @@
   .player .kit{width:100%;height:100%;display:block;pointer-events:none;}
   .player .name{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;
                 color:#fff;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none;}
-  /* runner: live colored aura + floating verdict flag (the dynamic feedback) */
   .player.runner.is-on  .kit{filter:drop-shadow(0 0 8px var(--on));}
   .player.runner.is-off .kit{filter:drop-shadow(0 0 8px var(--off));}
   .player .flag{position:absolute;bottom:112%;left:50%;transform:translateX(-50%);white-space:nowrap;
@@ -100,7 +100,6 @@
                 animation:flagpulse 1.25s ease-in-out infinite;}
   .player .flag.on { background:var(--on);  color:#04210f; }
   .player .flag.off{ background:var(--off); color:#fff; }
-  /* flip below the runner when near the top edge so it never clips */
   .player.runner.flag-below .flag{bottom:auto;top:112%;}
   .player.runner.flag-below .name{display:none;}
   @keyframes flagpulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.09);}}
@@ -110,13 +109,11 @@
   .ball svg{width:100%;height:100%;display:block;}
   .ball.passing{transition:left .7s cubic-bezier(.45,.05,.35,1),top .7s cubic-bezier(.45,.05,.35,1);}
 
-  /* assistant referee (linesman) — runs along the touchline to stay level with the offside line */
   .linesman{position:absolute;top:92%;left:50%;width:3.1%;aspect-ratio:22/30;transform:translate(-50%,-50%);
             z-index:4;pointer-events:none;transition:left .4s cubic-bezier(.4,0,.2,1);
             filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));}
   .linesman svg{width:100%;height:100%;display:block;}
 
-  /* post-PASS confirmation overlay (no blur — cheap) */
   .verdict-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
                    pointer-events:none;opacity:0;transition:opacity .18s ease;z-index:20;}
   .verdict-overlay.show{opacity:1;}
@@ -131,25 +128,21 @@
   .verdict-overlay.onside  .card{border-color:var(--on);background:rgba(12,44,22,.9);}
   .verdict-overlay.onside  .big{color:#4ade80;}
 
-  /* live status line */
   .status{width:100%;max-width:940px;text-align:center;min-height:30px;}
   .status .pill{display:inline-block;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid #2a3a57;background:#162033;color:#9fb3d9;}
 
-  /* controls */
-  .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%;max-width:940px;}
   button{font-family:inherit;font-weight:700;border:none;border-radius:10px;cursor:pointer;padding:10px 16px;font-size:14px;transition:transform .06s ease,filter .15s ease;}
   button:active{transform:translateY(1px);}
   .btn-pass{background:linear-gradient(180deg,#22c55e,#16a34a);color:#04210f;font-size:17px;padding:12px 26px;box-shadow:0 4px 0 #0f7a35;}
   .btn-pass:active{box-shadow:0 1px 0 #0f7a35;}
   .btn-reset{background:#1e293b;color:#cbd5e1;border:1px solid #334155;}
-  /* primary actions float on the pitch, visually distinct from scenario chips */
   .pitch-controls{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:25;
                   display:flex;gap:9px;align-items:center;padding:7px 10px;border-radius:16px;
                   background:rgba(8,12,22,.62);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 18px rgba(0,0,0,.55);}
   .pitch-controls .btn-pass{font-size:16px;padding:10px 22px;}
   .pitch-controls .btn-reset{padding:10px 16px;}
   .presets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:100%;max-width:940px;}
-  .presets-label{font-size:12px;font-weight:700;color:#7c8db0;margin-right:2px;}
+  .presets-label{font-size:12px;font-weight:700;color:#7c8db0;margin-inline-end:2px;}
   .preset{background:#162033;color:#bcd0f5;border:1px solid #2a3a57;font-size:13px;padding:8px 12px;}
   .preset:hover{filter:brightness(1.2);}
   .preset.random{background:#241733;border-color:#6d42a8;color:#d6c2ff;}
@@ -157,10 +150,9 @@
 
   [hidden]{display:none !important;}
 
-  /* ---- Quiz ---- */
   .quiz{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;width:100%;max-width:940px;
         background:#0e1729;border:1px solid #243049;border-radius:12px;padding:16px 14px 14px;}
-  .quiz-quit{position:absolute;top:8px;right:8px;background:#3a2330;border:1px solid #7f1d1d;color:#fca5a5;
+  .quiz-quit{position:absolute;top:8px;inset-inline-end:8px;background:#3a2330;border:1px solid #7f1d1d;color:#fca5a5;
              font-size:12px;padding:6px 11px;}
   .quiz-q{font-size:16px;font-weight:800;color:#e5edff;text-align:center;max-width:90%;}
   .quiz-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
@@ -171,36 +163,32 @@
   .quiz-result.good{color:#4ade80;} .quiz-result.bad{color:#f87171;}
   .quiz-next{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
   #nextBtn{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;font-size:15px;padding:11px 22px;}
-  #exitQuizBtn{background:#1e293b;color:#cbd5e1;border:1px solid #334155;}
   .quiz-score{font-size:14px;font-weight:800;color:#fde047;}
 
-  /* legend + explainer */
   .legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:12px;color:#9fb3d9;}
   .legend span{display:inline-flex;align-items:center;gap:6px;}
   .dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.6);}
   .dot.attack{background:var(--blue);}
   .dot.defend{background:var(--red);}
-  .dot.keeper{background:var(--keeper);}
   .dot.line{width:16px;height:0;border:none;border-top:3px dashed #fff;}
   details{max-width:940px;width:100%;background:#0e1729;border:1px solid #243049;border-radius:10px;padding:8px 14px;color:#bcd0f5;font-size:13px;}
   details summary{cursor:pointer;font-weight:700;color:#e5edff;}
-  details ul{margin:8px 0 4px;padding-left:18px;line-height:1.5;}
+  details ul{margin:8px 0 4px;padding-inline-start:18px;line-height:1.5;}
   details li{margin-bottom:4px;}
   .credit{color:#5b6b8c;font-size:11px;}
 
-  /* ---- mobile ---- */
   @media (max-width:560px){
     body{padding:8px;gap:10px;}
+    .lang-toggle button{padding:5px 11px;font-size:12px;}
     header .logo{width:40px;height:40px;}
     header .title{font-size:21px;}
     header .subtitle{font-size:12px;}
-    .attack-arrow{display:none;}                 /* halves already show direction */
+    .attack-arrow{display:none;}
     .zone-label{font-size:9px;padding:2px 6px;bottom:6px;}
-    /* controls drop below the pitch (no overlap with players/flags) */
     .pitch-controls{position:static;transform:none;margin:10px auto 0;padding:0;gap:9px;
                     background:transparent;border:none;box-shadow:none;}
     .offside-line .tag{font-size:10px;}
-    .player{width:9.5%;}                          /* bigger touch targets */
+    .player{width:9.5%;}
     .player .name{font-size:9px;}
     .player .flag{font-size:12px;padding:4px 9px;border-radius:7px;}
     .ball{width:4.6%;}
@@ -216,6 +204,11 @@
 </style>
 </head>
 <body>
+  <div class="lang-toggle" id="langToggle">
+    <button data-lang="en">EN</button>
+    <button data-lang="he">עברית</button>
+  </div>
+
   <header>
     <svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect x="3" y="3" width="58" height="58" rx="15" fill="#2f8f4e" stroke="#1c6b39" stroke-width="2.5"/>
@@ -224,13 +217,13 @@
       <polygon points="24,28.3 28.1,31.3 26.5,36.1 21.5,36.1 19.9,31.3" fill="#0f172a"/>
     </svg>
     <div class="brand-text">
-      <span class="title">Offside Lab</span>
-      <span class="subtitle">Learn the offside rule by playing</span>
+      <span class="title" data-i18n="title">Offside Lab</span>
+      <span class="subtitle" data-i18n="subtitle">Learn the offside rule by playing</span>
     </div>
   </header>
 
   <div class="stage">
-    <div class="pitch" id="pitch">
+    <div class="pitch" id="pitch" dir="ltr">
       <div class="zone own"></div>
       <div class="zone opp"></div>
 
@@ -243,12 +236,12 @@
       <div class="pen-box right"></div>
       <div class="goal-box right"></div>
       <div class="goal-net right"></div>
-      <div class="attack-arrow">Attacking →</div>
+      <div class="attack-arrow" data-i18n="attacking">Attacking →</div>
 
-      <div class="zone-label own">🏠 Your half</div>
-      <div class="zone-label opp">🎯 Attacking half</div>
+      <div class="zone-label own" data-i18n="yourHalf">🏠 Your half</div>
+      <div class="zone-label opp" data-i18n="attackingHalf">🎯 Attacking half</div>
 
-      <div class="offside-line" id="offsideLine"><span class="tag">offside line</span></div>
+      <div class="offside-line" id="offsideLine"><span class="tag" data-i18n="offsideLineTag">offside line</span></div>
       <div class="linesman" id="linesman"></div>
 
       <svg class="fx" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
@@ -267,52 +260,52 @@
     </div>
 
     <div class="pitch-controls" id="pitchControls">
-      <button class="btn-pass" id="passBtn">▶ PASS</button>
-      <button class="btn-reset" id="resetBtn">↺ Reset</button>
+      <button class="btn-pass" id="passBtn" data-i18n="pass">▶ PASS</button>
+      <button class="btn-reset" id="resetBtn" data-i18n="reset">↺ Reset</button>
     </div>
   </div>
 
   <div class="legend">
-    <span><i class="dot attack"></i> Your team</span>
-    <span><i class="dot defend"></i> Defenders</span>
-    <span>🧤 Keepers</span>
-    <span><i class="dot line"></i> Offside line</span>
+    <span><i class="dot attack"></i> <span data-i18n="legTeam">Your team</span></span>
+    <span><i class="dot defend"></i> <span data-i18n="legDef">Defenders</span></span>
+    <span>🧤 <span data-i18n="legKeepers">Keepers</span></span>
+    <span><i class="dot line"></i> <span data-i18n="legLine">Offside line</span></span>
   </div>
 
   <div class="status" id="status"></div>
 
   <div class="presets" id="presets">
-    <span class="presets-label">Try a scenario:</span>
-    <button class="preset" data-scn="clearOffside">🚩 Clear offside</button>
-    <button class="preset" data-scn="levelOnside">🤝 Level = onside</button>
-    <button class="preset" data-scn="behindBall">↩ Behind the ball</button>
-    <button class="preset" data-scn="ownHalf">🏠 In own half</button>
-    <button class="preset random" data-scn="random">🎲 Random</button>
-    <button class="preset quiz-start" data-scn="quiz">🎓 Quiz me!</button>
+    <span class="presets-label" data-i18n="tryScenario">Try a scenario:</span>
+    <button class="preset" data-scn="clearOffside" data-i18n="presetClear">🚩 Clear offside</button>
+    <button class="preset" data-scn="levelOnside" data-i18n="presetLevel">🤝 Level = onside</button>
+    <button class="preset" data-scn="behindBall" data-i18n="presetBehind">↩ Behind the ball</button>
+    <button class="preset" data-scn="ownHalf" data-i18n="presetOwn">🏠 In own half</button>
+    <button class="preset random" data-scn="random" data-i18n="presetRandom">🎲 Random</button>
+    <button class="preset quiz-start" data-scn="quiz" data-i18n="presetQuiz">🎓 Quiz me!</button>
   </div>
 
   <div class="quiz" id="quiz" hidden>
-    <button class="quiz-quit" id="quitQuizBtn">✕ Quit quiz</button>
+    <button class="quiz-quit" id="quitQuizBtn" data-i18n="quitQuiz">✕ Quit quiz</button>
     <div class="quiz-q" id="quizQ"></div>
     <div class="quiz-actions" id="quizGuess">
-      <button class="quiz-on"  data-guess="onside">✅ ONSIDE</button>
-      <button class="quiz-off" data-guess="offside">🚩 OFFSIDE</button>
+      <button class="quiz-on"  data-guess="onside"  data-i18n="onsideBtn">✅ ONSIDE</button>
+      <button class="quiz-off" data-guess="offside" data-i18n="offsideBtn">🚩 OFFSIDE</button>
     </div>
     <div class="quiz-result" id="quizResult"></div>
     <div class="quiz-next" id="quizNext" hidden>
-      <button id="nextBtn">Next question ▶</button>
+      <button id="nextBtn" data-i18n="nextQ">Next question ▶</button>
     </div>
-    <div class="quiz-score" id="quizScore">Score: 0 / 0</div>
+    <div class="quiz-score" id="quizScore"></div>
   </div>
 
   <details>
-    <summary>How does offside actually work? (the 3 things to remember)</summary>
+    <summary data-i18n="explainTitle">How does offside actually work? (the 3 things to remember)</summary>
     <ul>
-      <li><b>1. The moment that counts is the KICK.</b> We freeze the picture the instant your teammate kicks the ball — not when the runner gets it. The runner can sprint way ahead afterwards and still be onside!</li>
-      <li><b>2. The offside line.</b> It sits on the <b>second-to-last defender</b> (usually the last outfield defender, because the goalkeeper is normally deepest). If the runner is past that line toward the goal — and past the ball — they're offside.</li>
-      <li><b>3. Level counts as onside.</b> If the runner is exactly level with that defender, it's <b>onside</b>. And you can <b>never</b> be offside in your own (blue) half. 🙂</li>
+      <li data-i18n-html="explain1"></li>
+      <li data-i18n-html="explain2"></li>
+      <li data-i18n-html="explain3"></li>
     </ul>
-    <p class="credit">Simplified for learning — leaves out a few pro details like "interfering with play", throw-ins and corners.</p>
+    <p class="credit" data-i18n="credit"></p>
   </details>
 
 <script>
@@ -321,17 +314,121 @@
 
   const HALFWAY = 50;
   const TOL = 1.6;
-  const SX = 1.6;   // map x% (0..100) -> svg userspace (0..160)
+  const SX = 1.6;
+
+  // ---- translations ----
+  const I18N = {
+    en: {
+      title:"Offside Lab",
+      subtitle:"Learn the offside rule by playing",
+      attacking:"Attacking →",
+      yourHalf:"🏠 Your half",
+      attackingHalf:"🎯 Attacking half",
+      offsideLineTag:"offside line",
+      lblPasser:"Passer",
+      lblRunner:"Runner",
+      legTeam:"Your team",
+      legDef:"Defenders",
+      legKeepers:"Keepers",
+      legLine:"Offside line",
+      tryScenario:"Try a scenario:",
+      presetClear:"🚩 Clear offside",
+      presetLevel:"🤝 Level = onside",
+      presetBehind:"↩ Behind the ball",
+      presetOwn:"🏠 In own half",
+      presetRandom:"🎲 Random",
+      presetQuiz:"🎓 Quiz me!",
+      pass:"▶ PASS",
+      reset:"↺ Reset",
+      dragHint:"Drag the players, then press PASS.",
+      freezing:"⏱️ Freezing the moment the ball was kicked…",
+      quizQ:"Onside or offside? 🤔",
+      onsideBtn:"✅ ONSIDE",
+      offsideBtn:"🚩 OFFSIDE",
+      quitQuiz:"✕ Quit quiz",
+      nextQ:"Next question ▶",
+      score:"Score",
+      flagOn:"✅ ONSIDE",
+      flagOff:"🚩 OFFSIDE",
+      wordOnside:"ONSIDE",
+      wordOffside:"OFFSIDE",
+      quizCorrect:"🎉 Correct! It was {v}.",
+      quizWrong:"❌ Not quite — it was {v}.",
+      kickNote:"⚡ Judged the instant the ball was kicked — not where the runner ends up.",
+      whyOffside:"When the ball was kicked, the runner was past the second-last opponent AND past the ball, in the attacking half. That's offside.",
+      whyOwnHalf:"The runner is in their OWN half — you can never be offside there, however far forward you are.",
+      whyLevel:"The runner is LEVEL with the last defender — and level always counts as onside.",
+      whyBehindLine:"The runner is behind the last defender, so they're safely onside.",
+      whyBehindBall:"The runner is level with or behind the ball — that's always onside, even when ahead of the defenders.",
+      explainTitle:"How does offside actually work? (the 3 things to remember)",
+      explain1:"<b>1. The moment that counts is the KICK.</b> We freeze the picture the instant your teammate kicks the ball — not when the runner gets it. The runner can sprint way ahead afterwards and still be onside!",
+      explain2:"<b>2. The offside line.</b> It sits on the <b>second-last opponent</b> (usually the last outfield defender, because the goalkeeper is normally deepest). If the runner is past that line toward the goal — and past the ball — they're offside.",
+      explain3:"<b>3. Level counts as onside.</b> If the runner is exactly level with that opponent, it's <b>onside</b>. And you can <b>never</b> be offside in your own half. 🙂",
+      credit:"Simplified for learning — leaves out a few pro details like \"interfering with play\", throw-ins and corners."
+    },
+    he: {
+      title:"מעבדת הנבדל",
+      subtitle:"לומדים את חוק הנבדל תוך כדי משחק",
+      attacking:"התקפה →",
+      yourHalf:"🏠 החצי שלך",
+      attackingHalf:"🎯 חצי היריב",
+      offsideLineTag:"קו הנבדל",
+      lblPasser:"מוסר",
+      lblRunner:"רץ",
+      legTeam:"הקבוצה שלך",
+      legDef:"מגינים",
+      legKeepers:"שוערים",
+      legLine:"קו הנבדל",
+      tryScenario:"נסו תרחיש:",
+      presetClear:"🚩 נבדל ברור",
+      presetLevel:"🤝 באותו קו = חוקי",
+      presetBehind:"↩ מאחורי הכדור",
+      presetOwn:"🏠 בחצי שלך",
+      presetRandom:"🎲 אקראי",
+      presetQuiz:"🎓 חידון",
+      pass:"▶ מסירה",
+      reset:"↺ איפוס",
+      dragHint:"גררו את השחקנים ואז לחצו על מסירה.",
+      freezing:"⏱️ מקפיאים את רגע הבעיטה…",
+      quizQ:"חוקי או נבדל? 🤔",
+      onsideBtn:"✅ חוקי",
+      offsideBtn:"🚩 נבדל",
+      quitQuiz:"✕ יציאה מהחידון",
+      nextQ:"שאלה הבאה ▶",
+      score:"ניקוד",
+      flagOn:"✅ חוקי",
+      flagOff:"🚩 נבדל",
+      wordOnside:"חוקי",
+      wordOffside:"נבדל",
+      quizCorrect:"🎉 נכון! זה היה {v}.",
+      quizWrong:"❌ כמעט — זה היה {v}.",
+      kickNote:"⚡ נקבע ברגע הבעיטה — לא לפי המקום שאליו מגיע הרץ.",
+      whyOffside:"ברגע הבעיטה הרץ היה לפני השחקן הלפני-אחרון וגם לפני הכדור, בחצי של היריב. זה נבדל.",
+      whyOwnHalf:"הרץ נמצא בחצי שלו — שם אי אפשר להיות בנבדל, לא משנה כמה קדימה.",
+      whyLevel:"הרץ נמצא באותו קו עם המגן האחרון — ושוויון תמיד נחשב חוקי.",
+      whyBehindLine:"הרץ מאחורי המגן האחרון, לכן הוא חוקי.",
+      whyBehindBall:"הרץ באותו קו עם הכדור או מאחוריו — וזה תמיד חוקי, גם אם הוא לפני המגינים.",
+      explainTitle:"איך באמת עובד חוק הנבדל? (3 דברים לזכור)",
+      explain1:"<b>1. הרגע הקובע הוא הבעיטה.</b> מקפיאים את התמונה ברגע שחבר הקבוצה בועט בכדור — לא כשהרץ מקבל אותו. הרץ יכול לזנק הרבה קדימה אחרי כן ועדיין להיות חוקי!",
+      explain2:"<b>2. קו הנבדל.</b> הוא יושב על <b>השחקן הלפני-אחרון</b> (בדרך כלל המגן האחרון, כי השוער הוא בדרך כלל הכי אחורי). אם הרץ עבר את הקו לכיוון השער — וגם את הכדור — הוא בנבדל.",
+      explain3:"<b>3. שוויון נחשב חוקי.</b> אם הרץ נמצא בדיוק באותו קו עם אותו שחקן — זה <b>חוקי</b>. ואי אפשר להיות בנבדל בחצי שלך. 🙂",
+      credit:"מפושט לצורכי לימוד — משמיט כמה פרטים מקצועיים כמו \"מעורבות אקטיבית במשחק\", זריקות חוץ ובעיטות קרן."
+    }
+  };
+
+  let lang = "en";
+  try { const s = localStorage.getItem("offsideLabLang"); if (s === "he" || s === "en") lang = s; } catch(e){}
+  function t(key){ return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
 
   const PIECES = [
-    { key:"blueKeeper", team:"blue", role:"keeper", num:"GK", label:"Your GK" },
-    { key:"passer",     team:"blue", role:"out",    num:"7",  label:"Passer" },
-    { key:"att3",       team:"blue", role:"out",    num:"11", label:"Teammate" },
-    { key:"runner",     team:"blue", role:"runner", num:"9",  label:"Runner" },
-    { key:"def1",       team:"red",  role:"out",    num:"4",  label:"Defender" },
-    { key:"def2",       team:"red",  role:"out",    num:"5",  label:"Defender" },
-    { key:"def3",       team:"red",  role:"out",    num:"6",  label:"Defender" },
-    { key:"keeper",     team:"red",  role:"keeper", num:"GK", label:"Keeper" },
+    { key:"blueKeeper", team:"blue", role:"keeper", num:"GK" },
+    { key:"passer",     team:"blue", role:"out",    num:"7",  lbl:"lblPasser" },
+    { key:"att3",       team:"blue", role:"out",    num:"11" },
+    { key:"runner",     team:"blue", role:"runner", num:"9",  lbl:"lblRunner" },
+    { key:"def1",       team:"red",  role:"out",    num:"4" },
+    { key:"def2",       team:"red",  role:"out",    num:"5" },
+    { key:"def3",       team:"red",  role:"out",    num:"6" },
+    { key:"keeper",     team:"red",  role:"keeper", num:"GK" },
   ];
 
   const SCENARIOS = {
@@ -356,10 +453,13 @@
   let passed = false;
   let dragging = null;
   let rafPending = false;
-  let mode = "sandbox";       // "sandbox" | "quiz"
-  let revealFeedback = true;  // hide the live verdict while a quiz answer is pending
+  let mode = "sandbox";
+  let revealFeedback = true;
   let quizAnswered = false;
   let score = { correct:0, total:0 };
+  let shownVerdict = null;
+  let lastQuiz = { correct:null, truth:null };
+  let revealTimer = null;
 
   const pitch = document.getElementById("pitch");
   const lineEl = document.getElementById("offsideLine");
@@ -378,12 +478,13 @@
   const quizNext = document.getElementById("quizNext");
   const quizScore = document.getElementById("quizScore");
   const linesman = document.getElementById("linesman");
+  const langToggle = document.getElementById("langToggle");
   let runnerFlag = null;
 
   function kit(team, role){
     const c = team==="blue" ? { fill:"#2563eb", stroke:"#1e3a8a", text:"#fff" }
                             : { fill:"#dc2626", stroke:"#7f1d1d", text:"#fff" };
-    if (role === "keeper"){          // same team colour, lighter shade + gloves
+    if (role === "keeper"){
       c.fill = team==="blue" ? "#3b82f6" : "#f0473f";
       c.gloves = true;
     }
@@ -413,7 +514,7 @@
       + '<line x1="9.82" y1="13.99" x2="2.69" y2="11.67"/>'
       + '</g></svg>';
   }
-  function linesmanSVG(){   // minimal silhouette + tiny flag
+  function linesmanSVG(){
     return '<svg viewBox="0 0 22 30" xmlns="http://www.w3.org/2000/svg">'
       + '<line x1="13.5" y1="11" x2="20.5" y2="3.5" stroke="#0f172a" stroke-width="1.4"/>'
       + '<path d="M20.5 3.5 L20.5 9 L14.5 6.3 Z" fill="#facc15" stroke="#0f172a" stroke-width=".5"/>'
@@ -427,11 +528,9 @@
     const el = document.createElement("div");
     el.className = "player " + (p.role === "runner" ? "runner" : "");
     el.dataset.key = p.key;
-    // keep only the two labels that matter for the concept — the rest is just clutter
-    const showName = (p.key === "passer" || p.key === "runner");
     el.innerHTML = jerseySVG(kit(p.team, p.role), p.num)
       + (p.role === "runner" ? '<span class="flag"></span>' : '')
-      + (showName ? '<span class="name">'+p.label+'</span>' : '');
+      + (p.lbl ? '<span class="name" data-i18n="'+p.lbl+'"></span>' : '');
     el.addEventListener("pointerdown", onPointerDown);
     pitch.appendChild(el);
     els[p.key] = el;
@@ -483,20 +582,14 @@
     const levelLine   = Math.abs(r - lineX) <= TOL;
     const aheadOfBall = r > ballX + TOL;
 
-    if (inOppHalf && aheadOfBall && aheadOfLine)
-      return { offside:true, why:"When the ball was kicked, the runner was past the second-last defender AND past the ball, in the attacking half. That's offside." };
-    if (!inOppHalf)
-      return { offside:false, why:"The runner is in their OWN half — you can never be offside there, however far forward you are." };
-    if (levelLine)
-      return { offside:false, why:"The runner is LEVEL with the last defender — and level always counts as onside." };
-    if (!aheadOfLine)
-      return { offside:false, why:"The runner is behind the last defender, so they're safely onside." };
-    if (!aheadOfBall)
-      return { offside:false, why:"The runner is level with or behind the ball — that's always onside, even when ahead of the defenders." };
-    return { offside:false, why:"Onside." };
+    if (inOppHalf && aheadOfBall && aheadOfLine) return { offside:true,  reason:"whyOffside" };
+    if (!inOppHalf)   return { offside:false, reason:"whyOwnHalf" };
+    if (levelLine)    return { offside:false, reason:"whyLevel" };
+    if (!aheadOfLine) return { offside:false, reason:"whyBehindLine" };
+    if (!aheadOfBall) return { offside:false, reason:"whyBehindBall" };
+    return { offside:false, reason:"whyBehindLine" };
   }
 
-  // draw the dotted pass arrow (green/red when feedback is shown, neutral otherwise)
   function drawArrow(v, reveal){
     const p = players.passer, r = players.runner;
     const x1 = p.x*SX, y1 = p.y, x2 = r.x*SX, y2 = r.y;
@@ -520,7 +613,7 @@
     }
     const lx = offsideLineX();
     lineEl.style.left = lx + "%";
-    linesman.style.left = lx + "%";   // the linesman runs to stay level with the line
+    linesman.style.left = lx + "%";
     if (!passed){
       ball.style.left = (players.passer.x + 2.4) + "%";
       ball.style.top  = (players.passer.y + 3.6) + "%";
@@ -529,17 +622,15 @@
     drawArrow(v, revealFeedback);
 
     if (revealFeedback){
-      // bold live feedback: runner aura, big flag, AND whole-pitch glow
       els.runner.classList.toggle("is-off", v.offside);
       els.runner.classList.toggle("is-on", !v.offside);
       els.runner.classList.toggle("flag-below", players.runner.y < 18);
       runnerFlag.style.display = "";
       runnerFlag.className = "flag " + (v.offside ? "off" : "on");
-      runnerFlag.textContent = v.offside ? "🚩 OFFSIDE" : "✅ ONSIDE";
+      runnerFlag.textContent = v.offside ? t("flagOff") : t("flagOn");
       pitch.classList.toggle("state-off", v.offside);
       pitch.classList.toggle("state-on", !v.offside);
     } else {
-      // quiz: keep the answer hidden until they call it
       els.runner.classList.remove("is-off","is-on","flag-below");
       runnerFlag.style.display = "none";
       pitch.classList.remove("state-on","state-off");
@@ -548,20 +639,20 @@
 
   function liveStatus(){
     if (passed || mode === "quiz") return;
-    statusEl.innerHTML = '<span class="pill">Drag the players, then press PASS.</span>';
+    statusEl.innerHTML = '<span class="pill">' + t("dragHint") + '</span>';
   }
 
-  function hideVerdict(){ overlay.className = "verdict-overlay"; card.innerHTML = ""; }
+  function hideVerdict(){ clearTimeout(revealTimer); overlay.className = "verdict-overlay"; card.innerHTML = ""; shownVerdict = null; }
 
   function showVerdict(v){
+    shownVerdict = v;
     overlay.className = "verdict-overlay show " + (v.offside ? "offside" : "onside");
     card.innerHTML =
-      '<span class="big">' + (v.offside ? "🚩 OFFSIDE" : "✅ ONSIDE") + '</span>' +
-      '<span class="why">' + v.why + '</span>' +
-      '<span class="kick">⚡ Judged the instant the ball was kicked — not where the runner ends up.</span>';
+      '<span class="big">' + (v.offside ? t("flagOff") : t("flagOn")) + '</span>' +
+      '<span class="why">' + t(v.reason) + '</span>' +
+      '<span class="kick">' + t("kickNote") + '</span>';
   }
 
-  // freeze the offside line, fly the ball to the runner, then reveal the big verdict
   function freezeAndReveal(v){
     passed = true;
     hideVerdict();
@@ -572,16 +663,15 @@
       ball.style.left = (rx + 2.4) + "%";
       ball.style.top  = (ry + 3.6) + "%";
     });
-    setTimeout(() => showVerdict(v), 740);
+    revealTimer = setTimeout(() => showVerdict(v), 740);
   }
 
   function doPass(){
-    statusEl.innerHTML = '<span class="pill">⏱️ Freezing the moment the ball was kicked…</span>';
+    statusEl.innerHTML = '<span class="pill">' + t("freezing") + '</span>';
     freezeAndReveal(judge());
   }
 
   // ---- Quiz ----
-  // avoid borderline setups so calls are fair for a kid
   function randomQuizScenario(){
     for (let i=0;i<40;i++){
       const s = randomScenario();
@@ -595,14 +685,25 @@
     return randomScenario();
   }
 
+  function quizScoreUpdate(){ quizScore.textContent = t("score") + ": " + score.correct + " / " + score.total; }
+
+  function renderQuizResult(){
+    if (lastQuiz.truth == null) return;
+    const word = (lastQuiz.truth === "offside") ? t("wordOffside") : t("wordOnside");
+    const tmpl = lastQuiz.correct ? t("quizCorrect") : t("quizWrong");
+    quizResult.className = "quiz-result " + (lastQuiz.correct ? "good" : "bad");
+    quizResult.innerHTML = tmpl.replace("{v}", "<b>" + word + "</b>");
+  }
+
   function newQuizQuestion(){
     players = clone(randomQuizScenario());
     passed = false; quizAnswered = false; revealFeedback = false;
+    lastQuiz = { correct:null, truth:null };
     ball.classList.remove("passing");
     lineEl.classList.remove("frozen");
     hideVerdict();
     render();
-    quizQ.textContent = "Onside or offside? 🤔";
+    quizQ.textContent = t("quizQ");
     quizResult.textContent = ""; quizResult.className = "quiz-result";
     quizGuess.hidden = false; quizNext.hidden = true;
   }
@@ -614,23 +715,21 @@
     const truth = v.offside ? "offside" : "onside";
     const correct = (guess === truth);
     score.total++; if (correct) score.correct++;
+    lastQuiz = { correct:correct, truth:truth };
 
-    revealFeedback = true;   // now show the colours
+    revealFeedback = true;
     render();
     freezeAndReveal(v);
 
-    quizResult.className = "quiz-result " + (correct ? "good" : "bad");
-    quizResult.innerHTML = correct
-      ? "🎉 Correct! It was <b>" + truth.toUpperCase() + "</b>."
-      : "❌ Not quite — it was <b>" + truth.toUpperCase() + "</b>.";
-    quizScore.textContent = "Score: " + score.correct + " / " + score.total;
+    renderQuizResult();
+    quizScoreUpdate();
     quizGuess.hidden = true; quizNext.hidden = false;
   }
 
   function enterQuiz(){
     mode = "quiz";
     score = { correct:0, total:0 };
-    quizScore.textContent = "Score: 0 / 0";
+    quizScoreUpdate();
     presetsEl.hidden = true;
     pitchControls.hidden = true;
     statusEl.innerHTML = "";
@@ -647,10 +746,30 @@
     setScenario("default");
   }
 
-  // ---- dragging: coalesce to one render per frame ----
+  // ---- apply language ----
+  function applyLang(){
+    const html = document.documentElement;
+    html.lang = lang;
+    html.dir = (lang === "he") ? "rtl" : "ltr";
+    document.title = t("title") + " ⚽";
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+    langToggle.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    render();
+    quizScoreUpdate();
+    if (mode === "quiz"){
+      quizQ.textContent = t("quizQ");
+      if (quizAnswered) renderQuizResult();
+    } else {
+      liveStatus();
+    }
+    if (overlay.classList.contains("show") && shownVerdict) showVerdict(shownVerdict);
+  }
+
+  // ---- dragging ----
   function onPointerDown(e){
     e.preventDefault();
-    if (mode === "quiz") return;   // scenario is locked while quizzing
+    if (mode === "quiz") return;
     if (passed){ passed=false; ball.classList.remove("passing"); lineEl.classList.remove("frozen"); hideVerdict(); }
     dragging = e.currentTarget.dataset.key;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -693,8 +812,16 @@
   });
   document.getElementById("nextBtn").addEventListener("click", newQuizQuestion);
   document.getElementById("quitQuizBtn").addEventListener("click", exitQuiz);
+  langToggle.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-lang]");
+    if (!b) return;
+    lang = b.dataset.lang;
+    try { localStorage.setItem("offsideLabLang", lang); } catch(err){}
+    applyLang();
+  });
 
   setScenario("default");
+  applyLang();
 })();
 </script>
 </body>
